@@ -1,0 +1,280 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>YUKI — SHONUFFCALEB COACHING</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=DM+Sans:wght@300;400;500&family=Noto+Sans+JP:wght@300;400&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#F8F4EE;--card:#FFFFFF;--card2:#F2EDE6;
+  --border:#E0D8CC;--text:#2A2018;--sub:#8A7A68;
+  --sage:#7A9E7E;--sage2:#A8C5AC;--sage3:#D4E8D6;
+  --rose:#C87878;--rose2:#E8A8A8;--rose3:#F8E0E0;
+  --cream:#E8DCC8;--gold:#C8A850;--gold2:#E8C870;
+  --dim:#EDE6DC;
+}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--text);font-family:'DM Sans',sans-serif;overflow-x:hidden;min-height:100vh}
+
+/* WATERCOLOUR BG BLOBS */
+.wc-blob{position:fixed;pointer-events:none;z-index:0;border-radius:50%;filter:blur(60px);opacity:0.35}
+
+/* BOTANICAL PATTERN */
+.botanical{position:fixed;inset:0;pointer-events:none;z-index:0;opacity:0.04;
+background-image:url("data:image/svg+xml,%3Csvg width='80' height='80' xmlns='http://www.w3.org/2000/svg'%3E%3Ccircle cx='40' cy='40' r='2' fill='%237A9E7E'/%3E%3Ccircle cx='20' cy='20' r='1.5' fill='%237A9E7E'/%3E%3Ccircle cx='60' cy='60' r='1.5' fill='%237A9E7E'/%3E%3C/svg%3E");
+background-size:80px 80px}
+
+/* HEADER */
+header{position:relative;z-index:10;background:transparent;padding:28px 24px 0}
+.brand-line{font-family:'DM Sans',sans-serif;font-size:9px;letter-spacing:5px;color:var(--sub);text-transform:uppercase;margin-bottom:20px;display:flex;align-items:center;gap:10px}
+.brand-line::before{content:'';flex:1;height:1px;background:var(--border)}
+.brand-line::after{content:'';flex:1;height:1px;background:var(--border)}
+
+.hero-area{text-align:center;padding-bottom:24px;position:relative}
+.ghibli-deco{font-size:40px;margin-bottom:8px;animation:float 4s ease-in-out infinite}
+@keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)}}
+.hero-name{font-family:'Cormorant Garamond',serif;font-size:clamp(56px,18vw,88px);font-weight:300;letter-spacing:8px;color:var(--text);line-height:.9;font-style:italic}
+.hero-sub{font-family:'DM Sans',sans-serif;font-size:10px;letter-spacing:5px;color:var(--sub);text-transform:uppercase;margin-top:10px}
+.hero-jp{font-family:'Noto Sans JP',sans-serif;font-size:10px;color:var(--sage);letter-spacing:4px;margin-top:4px}
+
+/* PROGRESS RING — soft */
+.progress-ring-wrap{display:flex;justify-content:center;align-items:center;gap:24px;padding:20px 24px;background:var(--card);border-top:1px solid var(--border);border-bottom:1px solid var(--border);margin-top:24px}
+.prog-ring{display:flex;flex-direction:column;align-items:center;gap:6px}
+.prog-ring-c{position:relative;width:64px;height:64px}
+.prog-ring-c svg{transform:rotate(-90deg)}
+.prog-ring-val{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-family:'Cormorant Garamond',serif;font-size:16px;font-weight:600;color:var(--text)}
+.prog-ring-l{font-size:9px;letter-spacing:3px;color:var(--sub);text-transform:uppercase}
+
+/* TABS */
+.tabs{display:flex;overflow-x:auto;border-bottom:1px solid var(--border);background:var(--card);position:sticky;top:0;z-index:100}
+.tab{font-family:'DM Sans',sans-serif;font-size:11px;letter-spacing:3px;text-transform:uppercase;color:var(--sub);padding:14px 18px;white-space:nowrap;border-bottom:2px solid transparent;margin-bottom:-1px;cursor:pointer;transition:color .2s}
+.tab.on{color:var(--sage);border-color:var(--sage)}
+.tab-panel{display:none;padding:24px;animation:gentleIn .4s ease forwards}
+.tab-panel.on{display:block}
+@keyframes gentleIn{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+
+/* STAT CARDS — soft */
+.stat-row{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-bottom:20px}
+.stat-soft{background:var(--card);border:1px solid var(--border);border-radius:2px;padding:14px 10px;text-align:center;position:relative;overflow:hidden}
+.stat-soft::before{content:'';position:absolute;top:0;left:0;right:0;height:3px;background:var(--sage3)}
+.stat-soft:nth-child(2)::before{background:var(--rose3)}
+.stat-soft:nth-child(3)::before{background:var(--cream)}
+.stat-soft:nth-child(4)::before{background:var(--sage2)}
+.stat-n{font-family:'Cormorant Garamond',serif;font-size:30px;font-weight:600;color:var(--text)}
+.stat-l{font-size:8px;letter-spacing:2px;color:var(--sub);text-transform:uppercase;margin-top:2px}
+
+/* COACH NOTE */
+.coach-note{background:linear-gradient(135deg,var(--sage3),var(--rose3));border:1px solid var(--border);padding:18px;margin-bottom:20px;position:relative}
+.coach-note::before{content:'"';font-family:'Cormorant Garamond',serif;font-size:64px;color:var(--sage2);position:absolute;top:-8px;left:12px;line-height:1}
+.cn-label{font-size:9px;letter-spacing:4px;color:var(--sage);text-transform:uppercase;margin-bottom:8px;padding-left:20px}
+.cn-text{font-family:'Cormorant Garamond',serif;font-size:16px;font-style:italic;color:var(--text);line-height:1.7;padding-left:20px}
+
+/* TRAINING */
+.training-day{background:var(--card);border:1px solid var(--border);margin-bottom:12px;overflow:hidden}
+.day-header{padding:14px 16px;border-bottom:1px solid var(--border);background:linear-gradient(135deg,var(--sage3),transparent)}
+.day-name{font-family:'Cormorant Garamond',serif;font-size:20px;font-weight:600;color:var(--text)}
+.day-sub{font-size:10px;letter-spacing:3px;color:var(--sub);text-transform:uppercase;margin-top:2px}
+.exercise{display:flex;align-items:center;gap:12px;padding:12px 16px;border-bottom:1px solid var(--dim)}
+.exercise:last-child{border-bottom:none}
+.ex-check{width:18px;height:18px;border:1.5px solid var(--border);border-radius:50%;flex-shrink:0;cursor:pointer;transition:all .2s;display:flex;align-items:center;justify-content:center}
+.ex-check.done{background:var(--sage);border-color:var(--sage)}
+.ex-check.done::after{content:'✓';font-size:10px;color:white}
+.ex-name{flex:1;font-size:14px;color:var(--text)}
+.ex-sets{font-family:'Cormorant Garamond',serif;font-size:18px;font-weight:600;color:var(--sage)}
+.ex-note{font-size:10px;color:var(--sub);margin-top:2px;font-style:italic}
+
+/* NUTRITION */
+.macro-visual{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:20px}
+.macro-block{background:var(--card);border:1px solid var(--border);padding:16px;text-align:center}
+.macro-big{font-family:'Cormorant Garamond',serif;font-size:40px;font-weight:300;color:var(--text)}
+.macro-label{font-size:9px;letter-spacing:3px;color:var(--sub);text-transform:uppercase;margin-top:4px}
+.macro-bar-soft{height:4px;background:var(--border);margin-top:8px;border-radius:2px;overflow:hidden}
+.macro-bar-fill-soft{height:100%;border-radius:2px;background:var(--sage)}
+
+/* MEALS */
+.meal-card{background:var(--card);border:1px solid var(--border);padding:14px 16px;margin-bottom:8px;display:flex;justify-content:space-between;align-items:flex-start;border-left:3px solid var(--sage)}
+.meal-name{font-size:14px;font-weight:500;color:var(--text)}
+.meal-desc{font-size:11px;color:var(--sub);margin-top:3px;font-style:italic}
+.meal-time{font-family:'Cormorant Garamond',serif;font-size:20px;color:var(--sage)}
+
+/* RECIPE */
+.recipe-card-soft{background:var(--card);border:1px solid var(--border);margin-bottom:16px;overflow:hidden}
+.recipe-header-soft{padding:18px;background:linear-gradient(135deg,var(--rose3),var(--sage3))}
+.recipe-name-soft{font-family:'Cormorant Garamond',serif;font-size:24px;font-weight:600;font-style:italic;color:var(--text)}
+.recipe-macros-soft{display:flex;gap:14px;margin-top:10px}
+.rm-soft{display:flex;flex-direction:column}
+.rm-n{font-family:'Cormorant Garamond',serif;font-size:20px;font-weight:600;color:var(--rose)}
+.rm-l{font-size:8px;letter-spacing:2px;color:var(--sub)}
+.recipe-body-soft{padding:16px}
+.ing-title-soft{font-size:9px;letter-spacing:3px;color:var(--sub);text-transform:uppercase;margin-bottom:8px}
+.ing-item-soft{font-size:13px;color:var(--text);padding:5px 0;border-bottom:1px solid var(--dim);display:flex;justify-content:space-between}
+.method-soft{font-family:'Cormorant Garamond',serif;font-size:15px;font-style:italic;color:var(--sub);line-height:1.75;margin-top:12px}
+
+/* CHECK-IN */
+.ci-block{margin-bottom:20px}
+.ci-q{font-size:12px;letter-spacing:2px;color:var(--sub);text-transform:uppercase;margin-bottom:8px}
+.ci-val{font-family:'Cormorant Garamond',serif;font-size:28px;color:var(--sage)}
+.ci-slider-soft{width:100%;appearance:none;height:3px;background:var(--border);outline:none;border-radius:2px}
+.ci-slider-soft::-webkit-slider-thumb{appearance:none;width:18px;height:18px;background:var(--sage);border-radius:50%;cursor:pointer}
+.ci-text{width:100%;background:var(--card);border:1px solid var(--border);color:var(--text);font-family:'DM Sans',sans-serif;font-size:13px;padding:12px;resize:none;outline:none;min-height:80px;margin-top:4px}
+.btn-soft{width:100%;background:var(--sage);color:white;font-family:'DM Sans',sans-serif;font-size:13px;letter-spacing:4px;text-transform:uppercase;padding:16px;border:none;cursor:pointer;margin-top:16px;transition:background .2s}
+.btn-soft:hover{background:var(--sage2);color:var(--text)}
+</style>
+</head>
+<body>
+
+<div class="wc-blob" style="top:-10%;left:-10%;width:60vw;height:60vw;background:var(--sage3)"></div>
+<div class="wc-blob" style="bottom:-10%;right:-10%;width:50vw;height:50vw;background:var(--rose3)"></div>
+<div class="wc-blob" style="top:40%;left:30%;width:40vw;height:40vw;background:var(--cream)"></div>
+<div class="botanical"></div>
+
+<header>
+  <div class="brand-line">SHONUFFCALEB COACHING</div>
+  <div class="hero-area">
+    <div class="ghibli-deco">🌿</div>
+    <div class="hero-name">Yuki</div>
+    <div class="hero-sub">Fat Loss · Full Body · Phase 01</div>
+    <div class="hero-jp">ゆき · 変容の旅 · New York City</div>
+  </div>
+  <div class="progress-ring-wrap">
+    <div class="prog-ring">
+      <div class="prog-ring-c"><svg viewBox="0 0 64 64" width="64" height="64"><circle cx="32" cy="32" r="26" fill="none" stroke="#E0D8CC" stroke-width="5"/><circle cx="32" cy="32" r="26" fill="none" stroke="#7A9E7E" stroke-width="5" stroke-dasharray="163.4" stroke-dashoffset="85" stroke-linecap="round"/></svg><div class="prog-ring-val">48%</div></div>
+      <div class="prog-ring-l">Goal</div>
+    </div>
+    <div class="prog-ring">
+      <div class="prog-ring-c"><svg viewBox="0 0 64 64" width="64" height="64"><circle cx="32" cy="32" r="26" fill="none" stroke="#E0D8CC" stroke-width="5"/><circle cx="32" cy="32" r="26" fill="none" stroke="#C87878" stroke-width="5" stroke-dasharray="163.4" stroke-dashoffset="40" stroke-linecap="round"/></svg><div class="prog-ring-val">11</div></div>
+      <div class="prog-ring-l">Streak</div>
+    </div>
+    <div class="prog-ring">
+      <div class="prog-ring-c"><svg viewBox="0 0 64 64" width="64" height="64"><circle cx="32" cy="32" r="26" fill="none" stroke="#E0D8CC" stroke-width="5"/><circle cx="32" cy="32" r="26" fill="none" stroke="#C8A850" stroke-width="5" stroke-dasharray="163.4" stroke-dashoffset="60" stroke-linecap="round"/></svg><div class="prog-ring-val">8</div></div>
+      <div class="prog-ring-l">Wks left</div>
+    </div>
+    <div class="prog-ring">
+      <div class="prog-ring-c"><svg viewBox="0 0 64 64" width="64" height="64"><circle cx="32" cy="32" r="26" fill="none" stroke="#E0D8CC" stroke-width="5"/><circle cx="32" cy="32" r="26" fill="none" stroke="#7A9E7E" stroke-width="5" stroke-dasharray="163.4" stroke-dashoffset="20" stroke-linecap="round"/></svg><div class="prog-ring-val">28</div></div>
+      <div class="prog-ring-l">Sessions</div>
+    </div>
+  </div>
+</header>
+
+<div class="tabs">
+  <div class="tab on" onclick="sw(this,'home')">Home</div>
+  <div class="tab" onclick="sw(this,'training')">Training</div>
+  <div class="tab" onclick="sw(this,'nutrition')">Nutrition</div>
+  <div class="tab" onclick="sw(this,'recipes')">Recipes</div>
+  <div class="tab" onclick="sw(this,'checkin')">Check-in</div>
+</div>
+
+<div id="home" class="tab-panel on">
+  <div class="stat-row">
+    <div class="stat-soft"><div class="stat-n">11</div><div class="stat-l">Day Streak</div></div>
+    <div class="stat-soft"><div class="stat-n">28</div><div class="stat-l">Sessions</div></div>
+    <div class="stat-soft"><div class="stat-n">4</div><div class="stat-l">PRs Hit</div></div>
+    <div class="stat-soft"><div class="stat-n">8</div><div class="stat-l">Wks Left</div></div>
+  </div>
+  <div class="coach-note">
+    <div class="cn-label">A note from Caleb</div>
+    <div class="cn-text">Yuki — week 4 was your best yet. Energy scores are climbing and your sleep check-in shows real improvement. Keeping calories at 1,650 and adding one extra cardio session this week. You are exactly where you need to be.</div>
+  </div>
+  <div style="background:linear-gradient(135deg,var(--sage3),var(--rose3));border:1px solid var(--border);padding:16px;margin-bottom:12px">
+    <div style="font-size:9px;letter-spacing:4px;color:var(--sage);text-transform:uppercase;margin-bottom:10px">This week's focus</div>
+    <div style="display:flex;flex-direction:column;gap:8px">
+      <div style="display:flex;align-items:center;gap:10px;font-size:13px;color:var(--text)"><span style="color:var(--sage)">✦</span> 3 full body sessions — Monday, Wednesday, Friday</div>
+      <div style="display:flex;align-items:center;gap:10px;font-size:13px;color:var(--text)"><span style="color:var(--rose)">✦</span> 2 x 30 min low intensity cardio walks</div>
+      <div style="display:flex;align-items:center;gap:10px;font-size:13px;color:var(--text)"><span style="color:var(--gold)">✦</span> Hit 130g protein every day — non-negotiable</div>
+    </div>
+  </div>
+</div>
+
+<div id="training" class="tab-panel">
+  <div class="training-day">
+    <div class="day-header"><div class="day-name">Monday — Full Body A</div><div class="day-sub">Lower rep, heavier focus · 45 minutes</div></div>
+    <div class="exercise"><div class="ex-check done"></div><div><div class="ex-name">Goblet Squat</div><div class="ex-note">Drive knees out, full depth</div></div><div><div class="ex-sets">3×10</div></div></div>
+    <div class="exercise"><div class="ex-check done"></div><div><div class="ex-name">DB Romanian Deadlift</div><div class="ex-note">Feel the hamstring stretch, hinge not bend</div></div><div><div class="ex-sets">3×12</div></div></div>
+    <div class="exercise"><div class="ex-check"></div><div><div class="ex-name">Push-Up (elevated if needed)</div><div class="ex-note">Chest to floor, full extension</div></div><div><div class="ex-sets">3×10</div></div></div>
+    <div class="exercise"><div class="ex-check"></div><div><div class="ex-name">DB Row (single arm)</div><div class="ex-note">Elbow to hip, no rotation</div></div><div><div class="ex-sets">3×12</div></div></div>
+    <div class="exercise"><div class="ex-check"></div><div><div class="ex-name">Glute Bridge</div><div class="ex-note">Squeeze at top for 2 seconds</div></div><div><div class="ex-sets">3×15</div></div></div>
+  </div>
+  <div class="training-day">
+    <div class="day-header" style="background:linear-gradient(135deg,var(--rose3),transparent)"><div class="day-name">Wednesday — Full Body B</div><div class="day-sub">Higher rep, pump focus · 45 minutes</div></div>
+    <div class="exercise"><div class="ex-check"></div><div><div class="ex-name">Reverse Lunge</div><div class="ex-note">Stay tall, back knee touches lightly</div></div><div><div class="ex-sets">3×10</div></div></div>
+    <div class="exercise"><div class="ex-check"></div><div><div class="ex-name">Hip Thrust</div><div class="ex-note">Weight on hips, chin tucked</div></div><div><div class="ex-sets">4×12</div></div></div>
+    <div class="exercise"><div class="ex-check"></div><div><div class="ex-name">Seated DB Press</div><div class="ex-note">Control the descent</div></div><div><div class="ex-sets">3×12</div></div></div>
+    <div class="exercise"><div class="ex-check"></div><div><div class="ex-name">Cable Face Pull</div><div class="ex-note">External rotation, high elbows</div></div><div><div class="ex-sets">3×15</div></div></div>
+  </div>
+</div>
+
+<div id="nutrition" class="tab-panel">
+  <div style="text-align:center;font-family:'Cormorant Garamond',serif;font-size:56px;font-weight:300;color:var(--text);margin-bottom:4px">1,650</div>
+  <div style="text-align:center;font-size:9px;letter-spacing:4px;color:var(--sub);text-transform:uppercase;margin-bottom:20px">Calories per day</div>
+  <div class="macro-visual">
+    <div class="macro-block"><div class="macro-big" style="color:var(--sage)">130g</div><div class="macro-label">Protein</div><div class="macro-bar-soft"><div class="macro-bar-fill-soft" style="width:78%;background:var(--sage)"></div></div></div>
+    <div class="macro-block"><div class="macro-big" style="color:var(--rose)">140g</div><div class="macro-label">Carbs</div><div class="macro-bar-soft"><div class="macro-bar-fill-soft" style="width:55%;background:var(--rose)"></div></div></div>
+    <div class="macro-block"><div class="macro-big" style="color:var(--gold)">55g</div><div class="macro-label">Fat</div><div class="macro-bar-soft"><div class="macro-bar-fill-soft" style="width:44%;background:var(--gold)"></div></div></div>
+    <div class="macro-block"><div class="macro-big">2.5L</div><div class="macro-label">Water daily</div><div class="macro-bar-soft"><div class="macro-bar-fill-soft" style="width:90%;background:var(--sage2)"></div></div></div>
+  </div>
+  <div class="meal-card"><div><div class="meal-name">Breakfast</div><div class="meal-desc">Greek yoghurt, berries, granola, honey drizzle</div></div><div class="meal-time">8am</div></div>
+  <div class="meal-card" style="border-color:var(--rose)"><div><div class="meal-name">Lunch</div><div class="meal-desc">Big salad — chicken, quinoa, avocado, lemon dressing</div></div><div class="meal-time" style="color:var(--rose)">1pm</div></div>
+  <div class="meal-card" style="border-color:var(--gold)"><div><div class="meal-name">Snack</div><div class="meal-desc">Apple with almond butter, cottage cheese</div></div><div class="meal-time" style="color:var(--gold)">4pm</div></div>
+  <div class="meal-card" style="border-color:var(--sub)"><div><div class="meal-name">Dinner</div><div class="meal-desc">Salmon, roasted vegetables, small portion rice</div></div><div class="meal-time" style="color:var(--sub)">7pm</div></div>
+</div>
+
+<div id="recipes" class="tab-panel">
+  <div class="recipe-card-soft">
+    <div class="recipe-header-soft">
+      <div class="recipe-name-soft">Miso Glazed Chicken with Soba</div>
+      <div style="font-size:10px;letter-spacing:3px;color:var(--sub);margin-top:4px;text-transform:uppercase">Warm · Satisfying · 420 kcal</div>
+      <div class="recipe-macros-soft">
+        <div class="rm-soft"><div class="rm-n" style="color:var(--sage)">42g</div><div class="rm-l">Protein</div></div>
+        <div class="rm-soft"><div class="rm-n" style="color:var(--rose)">38g</div><div class="rm-l">Carbs</div></div>
+        <div class="rm-soft"><div class="rm-n" style="color:var(--gold)">10g</div><div class="rm-l">Fat</div></div>
+      </div>
+    </div>
+    <div class="recipe-body-soft">
+      <div class="ing-title-soft">Ingredients</div>
+      <div class="ing-item-soft"><span>Chicken breast</span><span style="color:var(--sub)">160g</span></div>
+      <div class="ing-item-soft"><span>Soba noodles (dry)</span><span style="color:var(--sub)">60g</span></div>
+      <div class="ing-item-soft"><span>White miso paste</span><span style="color:var(--sub)">1 tbsp</span></div>
+      <div class="ing-item-soft"><span>Mirin, ginger, sesame oil</span><span style="color:var(--sub)">small amounts</span></div>
+      <div class="ing-item-soft"><span>Pak choi, spring onion</span><span style="color:var(--sub)">as desired</span></div>
+      <div class="method-soft">Mix miso, mirin, and ginger into a glaze. Coat chicken and bake at 190°C for 22 minutes. Cook soba noodles 4 minutes. Wilt pak choi in a dry pan. Assemble and top with spring onion and a tiny drizzle of sesame oil. Warm, comforting, perfectly balanced.</div>
+    </div>
+  </div>
+</div>
+
+<div id="checkin" class="tab-panel">
+  <div style="font-family:'Cormorant Garamond',serif;font-size:24px;font-style:italic;color:var(--text);margin-bottom:4px">How was your week?</div>
+  <div style="font-size:10px;letter-spacing:3px;color:var(--sub);text-transform:uppercase;margin-bottom:24px">Caleb reads every check-in personally</div>
+  <div class="ci-block">
+    <div class="ci-q" style="display:flex;justify-content:space-between">Training quality <span class="ci-val" id="y1">7</span></div>
+    <input type="range" class="ci-slider-soft" min="1" max="10" value="7" oninput="document.getElementById('y1').textContent=this.value">
+  </div>
+  <div class="ci-block">
+    <div class="ci-q" style="display:flex;justify-content:space-between">Nutrition adherence <span class="ci-val" id="y2">8</span></div>
+    <input type="range" class="ci-slider-soft" min="1" max="10" value="8" oninput="document.getElementById('y2').textContent=this.value">
+  </div>
+  <div class="ci-block">
+    <div class="ci-q" style="display:flex;justify-content:space-between">Sleep quality <span class="ci-val" id="y3">7</span></div>
+    <input type="range" class="ci-slider-soft" min="1" max="10" value="7" oninput="document.getElementById('y3').textContent=this.value">
+  </div>
+  <div class="ci-block">
+    <div class="ci-q" style="display:flex;justify-content:space-between">Energy levels <span class="ci-val" id="y4">6</span></div>
+    <input type="range" class="ci-slider-soft" min="1" max="10" value="6" oninput="document.getElementById('y4').textContent=this.value">
+  </div>
+  <div style="font-size:10px;letter-spacing:2px;color:var(--sub);text-transform:uppercase;margin-bottom:6px">Anything else this week?</div>
+  <textarea class="ci-text" placeholder="Tell Caleb anything — good, bad, or in between. The more you share, the better your programme adapts..."></textarea>
+  <button class="btn-soft">Send Check-in</button>
+</div>
+
+<script>
+function sw(el,id){
+  document.querySelectorAll('.tab').forEach(t=>t.classList.remove('on'));
+  document.querySelectorAll('.tab-panel').forEach(p=>p.classList.remove('on'));
+  el.classList.add('on');document.getElementById(id).classList.add('on');
+}
+document.querySelectorAll('.ex-check').forEach(c=>c.addEventListener('click',()=>c.classList.toggle('done')));
+</script>
+</body>
+</html>
